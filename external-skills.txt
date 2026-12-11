@@ -1,0 +1,27 @@
+# 第三方 skills 清单
+# 每行一条可执行安装命令，以 # 开头的行与空行会被忽略。
+# 换机时运行 `make install-external`（或 `./scripts/install-external.sh --dry-run` 预览）。
+
+# mattpocock/skills（来自 ~/.codex/skills）
+npx -y skills add mattpocock/skills@ask-matt -g -y
+npx -y skills add mattpocock/skills@codebase-design -g -y
+npx -y skills add mattpocock/skills@diagnosing-bugs -g -y
+npx -y skills add mattpocock/skills@grill-me -g -y
+npx -y skills add mattpocock/skills@grilling -g -y
+npx -y skills add mattpocock/skills@pr -g -y
+npx -y skills add mattpocock/skills@prototype -g -y
+npx -y skills add mattpocock/skills@research -g -y
+npx -y skills add mattpocock/skills@wizard -g -y
+
+# addyosmani/agent-skills（来自 ~/.codex/skills）
+npx -y skills add addyosmani/agent-skills@api-and-interface-design -g -y
+npx -y skills add addyosmani/agent-skills@code-simplification -g -y
+npx -y skills add addyosmani/agent-skills@documentation-and-adrs -g -y
+npx -y skills add addyosmani/agent-skills@receiving-code-review -g -y
+npx -y skills add addyosmani/agent-skills@source-driven-development -g -y
+npx -y skills add addyosmani/agent-skills@verification-before-completion -g -y
+
+# 全局常用第三方 skills（来自 ~/.agents/.skill-lock.json）
+npx -y skills add vercel-labs/skills@find-skills -g -y
+npx -y skills add op7418/Humanizer-zh@humanizer-zh -g -y
+npx -y skills add astral-sh/agent-plugins@uv -g -y
