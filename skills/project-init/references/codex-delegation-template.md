@@ -36,6 +36,8 @@ description: >-
 - **模型与推理强度**：默认 `-m gpt-6.2-sol -c model_reasoning_effort=medium`（按项目或任务复杂度调整）。
 - **常驻隔离 worktree + `idle` 停泊**：`/tmp/codex-wt/<repo>` 在任务前后均保持干净并停泊在本地占位分支 `idle`（严禁向 `idle` 提交/合并/推送）。
 - **沙箱模式**：只读 `-s read-only`；实施 `-s workspace-write`。
+- **禁止并发拉起多个 Codex 子代理**：同一时间仅运行 1 个 Codex CLI，尽量改为串行单任务依次执行与验收。
+- **禁止子代理自行启动常驻服务（`dev` / `watch`）**：Codex 严禁启动 `dev` / `watch` / `serve` 等无自动退出进程，仅允许一次性可终止的检查、构建与测试命令。
 - **禁止 Git 写操作**：Codex 不执行 `commit` / `merge` / `rebase` / `push` / `tag` / 切分支。
 - **遵守根目录 [AGENTS.md](../../../AGENTS.md)**：分支前缀 `feat/`、`fix/`、`refactor/`、`test/`、`chore/`、`docs/`（禁 `codex/`），禁滥用告警抑制，不触碰无关文件，不泄露凭据。
 
@@ -49,5 +51,5 @@ description: >-
   1. 逐文件审阅 `git diff` 与架构边界、领域关键边界及测试有效性；
   2. 主代理同步更新 `CHANGE.md` 与 `docs/` / `COMPOSE.md` / `README.md`，并在 worktree 独立跑完本技术栈全套门禁与 `pre-commit run --all-files`；
   3. 确认主工作区干净后，在 worktree 执行 `git stash push -u -m "codex-handoff:<task-branch>"` 并切回 `idle`；在主工作区 `git checkout <task-branch>` 并 `git stash pop stash@{0}` 供用户预览；
-  4. 清晰汇报验证结果，**仅在用户明确授权后**在主工作区执行提交与合并。
+  4. 清晰汇报验证结果与本轮每次 Codex 调用的 Token / 5h·7d 配额消耗报告（并发执行时标注账户级共享快照），**仅在用户明确授权后**在主工作区执行提交与合并。
 ```
